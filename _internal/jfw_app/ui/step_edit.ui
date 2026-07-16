@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>StepEditDialog</class>
+ <widget class="QDialog" name="StepEditDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>459</width>
+    <height>378</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>380</width>
+    <height>0</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>処理ステップの追加</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing">
+    <number>8</number>
+   </property>
+   <item>
+    <layout class="QFormLayout" name="kindForm">
+     <item row="0" column="0">
+      <widget class="QLabel" name="lblKind">
+       <property name="text">
+        <string>種別</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QComboBox" name="kindCombo">
+       <item>
+        <property name="text">
+         <string>固定値 (sa -t)</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>動的 FA (fa -t)</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QStackedWidget" name="kindStack">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+       <horstretch>0</horstretch>
+       <verstretch>1</verstretch>
+      </sizepolicy>
+     </property>
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="pageFixed">
+      <layout class="QVBoxLayout" name="pageFixedLayout">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QGroupBox" name="fixedGroup">
+         <property name="title">
+          <string>固定値 — 有効なチャンネルのみ送信</string>
+         </property>
+         <layout class="QVBoxLayout" name="fixedGroupLayout">
+          <item>
+           <layout class="QHBoxLayout" name="fixedCh1Row">
+            <item>
+             <widget class="QCheckBox" name="fixedCh1Check">
+              <property name="text">
+               <string>ATTEN 1</string>
+              </property>
+              <property name="checked">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSpinBox" name="fixedCh1Spin"/>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="fixedCh2Row">
+            <item>
+             <widget class="QCheckBox" name="fixedCh2Check">
+              <property name="text">
+               <string>ATTEN 2</string>
+              </property>
+              <property name="checked">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSpinBox" name="fixedCh2Spin"/>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="fixedCh3Row">
+            <item>
+             <widget class="QCheckBox" name="fixedCh3Check">
+              <property name="text">
+               <string>ATTEN 3</string>
+              </property>
+              <property name="checked">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSpinBox" name="fixedCh3Spin"/>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="fixedCh4Row">
+            <item>
+             <widget class="QCheckBox" name="fixedCh4Check">
+              <property name="text">
+               <string>ATTEN 4</string>
+              </property>
+              <property name="checked">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSpinBox" name="fixedCh4Spin"/>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="pageFa">
+      <layout class="QVBoxLayout" name="pageFaLayout">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QGroupBox" name="faGroup">
+         <property name="title">
+          <string>FA — 有効なチャンネルのみ送信</string>
+         </property>
+         <layout class="QVBoxLayout" name="faGroupLayout">
+          <item>
+           <layout class="QHBoxLayout" name="faCh1Row">
+            <item>
+             <widget class="QCheckBox" name="faCh1Check">
+              <property name="text">
+               <string>ATTEN 1</string>
+              </property>
+              <property name="checked">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="faCh1LblStart">
+              <property name="text">
+               <string>開始</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSpinBox" name="faCh1Start"/>
+            </item>
+            <item>
+             <widget class="QLabel" name="faCh1LblEnd">
+              <property name="text">
+               <string>終了</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSpinBox" name="faCh1End"/>
+            </item>
+            <item>
+             <widget class="QLabel" name="faCh1LblStep">
+              <property name="text">
+               <string>step</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSpinBox" name="faCh1Step">
+              <property name="value">
+               <number>1</number>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="faCh2Row">
+            <item>
+             <widget class="QCheckBox" name="faCh2Check">
+              <property name="text">
+               <string>ATTEN 2</string>
+              </property>
+              <property name="checked">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="faCh2LblStart">
+              <property name="text">
+               <string>開始</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSpinBox" name="faCh2Start"/>
+            </item>
+            <item>
+             <widget class="QLabel" name="faCh2LblEnd">
+              <property name="text">
+               <string>終了</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSpinBox" name="faCh2End"/>
+            </item>
+            <item>
+             <widget class="QLabel" name="faCh2LblStep">
+              <property name="text">
+               <string>step</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSpinBox" name="faCh2Step">
+              <property name="value">
+               <number>1</number>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="faCh3Row">
+            <item>
+             <widget class="QCheckBox" name="faCh3Check">
+              <property name="text">
+               <string>ATTEN 3</string>
+              </property>
+              <property name="checked">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="faCh3LblStart">
+              <property name="text">
+               <string>開始</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSpinBox" name="faCh3Start"/>
+            </item>
+            <item>
+             <widget class="QLabel" name="faCh3LblEnd">
+              <property name="text">
+               <string>終了</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSpinBox" name="faCh3End"/>
+            </item>
+            <item>
+             <widget class="QLabel" name="faCh3LblStep">
+              <property name="text">
+               <string>step</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSpinBox" name="faCh3Step">
+              <property name="value">
+               <number>1</number>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="faCh4Row">
+            <item>
+             <widget class="QCheckBox" name="faCh4Check">
+              <property name="text">
+               <string>ATTEN 4</string>
+              </property>
+              <property name="checked">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="faCh4LblStart">
+              <property name="text">
+               <string>開始</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSpinBox" name="faCh4Start"/>
+            </item>
+            <item>
+             <widget class="QLabel" name="faCh4LblEnd">
+              <property name="text">
+               <string>終了</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSpinBox" name="faCh4End"/>
+            </item>
+            <item>
+             <widget class="QLabel" name="faCh4LblStep">
+              <property name="text">
+               <string>step</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSpinBox" name="faCh4Step">
+              <property name="value">
+               <number>1</number>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QLabel" name="faDurationLabel">
+            <property name="text">
+             <string>自動待ち時間: 0.000 s</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <layout class="QFormLayout" name="optionsForm">
+     <item row="0" column="0">
+      <widget class="QLabel" name="lblFaStepInterval">
+       <property name="text">
+        <string>ステップ間隔</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QDoubleSpinBox" name="faStepIntervalSpin">
+       <property name="suffix">
+        <string> s</string>
+       </property>
+       <property name="decimals">
+        <number>3</number>
+       </property>
+       <property name="minimum">
+        <double>0.001000000000000</double>
+       </property>
+       <property name="maximum">
+        <double>9999.000000000000000</double>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QLabel" name="lblInterval">
+       <property name="text">
+        <string>追加インターバル</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QDoubleSpinBox" name="intervalSpin">
+       <property name="suffix">
+        <string> s</string>
+       </property>
+       <property name="decimals">
+        <number>3</number>
+       </property>
+       <property name="maximum">
+        <double>3600.000000000000000</double>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="0">
+      <widget class="QLabel" name="lblDisplayName">
+       <property name="text">
+        <string>表示名</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="1">
+      <widget class="QLineEdit" name="labelEdit">
+       <property name="placeholderText">
+        <string>任意の表示名</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="standardButtons">
+      <set>QDialogButtonBox::StandardButton::Cancel|QDialogButtonBox::StandardButton::Ok</set>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>buttonBox</sender>
+   <signal>rejected()</signal>
+   <receiver>StepEditDialog</receiver>
+   <slot>reject()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>
